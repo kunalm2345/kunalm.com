@@ -14,7 +14,6 @@
 		linkText?: string;
 		image?: string | null;
 		imageClass?: string;
-		screenshot?: string;
 		size?: '1x1' | '1x2';
 		tags?: Tag[];
 		type?: CardType;
@@ -22,7 +21,7 @@
 		featured?: boolean;
 	}
 
-	let { title, content, date, href, linkText = 'READ MORE', image, imageClass = 'top-0 right-0 -translate-y-1/2 translate-x-1/4 w-20 h-20', screenshot, size = '1x1', tags = [], type = 'project', variant = 'default', featured = false }: Props = $props();
+	let { title, content, date, href, linkText = 'READ MORE', image, imageClass = 'top-0 right-0 -translate-y-1/2 translate-x-1/4 w-20 h-20', size = '1x1', tags = [], type = 'project', variant = 'default', featured = false }: Props = $props();
 
 	// 1x1 = text only, 2:1 aspect ratio (twice as wide as tall)
 	// 1x2 = text + image, square aspect ratio
@@ -212,10 +211,6 @@
 					{#if isCta}{@render footer()}{/if}
 				</div>
 
-				{#if screenshot}
-					<img class="card-screenshot" src={screenshot} alt="Screenshot of {title}" loading="lazy" />
-				{/if}
-
 				{#if !isCta}
 					<div class="tear">
 						{#if isOverflowing || isExpanded || isAnimating}
@@ -228,8 +223,7 @@
 								</svg>
 							</div>
 						{/if}
-						<!-- Unfilled above the line so the screenshot shows up to the torn edge -->
-						<Wave fill={screenshot ? 'transparent' : undefined} id={screenshot ? 'clear' : undefined} />
+						<Wave />
 					</div>
 				{/if}
 			</div>
@@ -387,31 +381,6 @@
 		flex: 1;
 		overflow: hidden;
 		min-height: 0;
-	}
-
-	/* Fills the lower part of the sheet edge to edge and runs into the tear, masked to the wave line;
-	   the text above shrinks and gets READ MORE instead */
-	.card-content:has(+ .card-screenshot) {
-		flex: 0 1 auto;
-	}
-
-	.card-screenshot {
-		flex: 1 1 0;
-		min-height: 45%;
-		width: 100%;
-		margin-bottom: -8px;
-		object-fit: cover;
-		object-position: top;
-		border-top: 1px solid var(--border-color);
-		--wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22.5' height='16'%3E%3Cpath d='M0,0 L22.5,0 L22.5,8 C15,12 7.5,4 0,8 Z'/%3E%3C/svg%3E");
-		-webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 16px) no-repeat, var(--wave) left bottom / 22.5px 16px repeat-x;
-		mask: linear-gradient(#000, #000) top / 100% calc(100% - 16px) no-repeat, var(--wave) left bottom / 22.5px 16px repeat-x;
-	}
-
-	.card-expanded .card-screenshot {
-		flex: none;
-		min-height: 0;
-		aspect-ratio: 2 / 1;
 	}
 
 	.text-section-clickable {

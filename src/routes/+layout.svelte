@@ -46,19 +46,18 @@
 		},
 		{
 			title: 'returnmd',
-			content: 'An SDK that serves your website as markdown to AI agents and shows which people, agents and bots visit it.',
+			content: 'An SDK that identifies AI agents visiting your website, serves them markdown variants of the page and shows you agent traffic.',
 			date: 'Nov 2026 — NOW',
 			size: '1x2',
 			tags: ['Engineering'],
 			type: 'project',
 			featured: true,
 			href: 'https://returnmd.dev',
-			screenshot: 'returnmd.png',
 			linkText: 'RETURNMD.DEV'
 		},
 		{
 			title: 'Collision',
-			content: "An open-source harness for AI install agents like PostHog's wizard. Any devtool can ship an npx installer that sets it up in a user's app.",
+			content: "An open-source harness for AI install agents, like <code>npx @posthog/wizard</code>, that lets you collision-install your app on your customer's codebase on their computer using your tokens.",
 			date: 'Nov 2026 — NOW',
 			size: '1x2',
 			tags: ['Engineering'],

@@ -65,7 +65,6 @@
 			type: 'project',
 			featured: true,
 			href: 'https://github.com/kunalm2345/collision',
-			screenshot: 'collision.png',
 			linkText: 'GITHUB'
 		},
 		{

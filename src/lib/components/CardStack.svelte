@@ -14,6 +14,7 @@
 		linkText?: string;
 		image?: string | null;
 		imageClass?: string;
+		screenshot?: string;
 		size?: '1x1' | '1x2';
 		tags?: Tag[];
 		type?: CardType;
@@ -21,7 +22,7 @@
 		featured?: boolean;
 	}
 
-	let { title, content, date, href, linkText = 'READ MORE', image, imageClass = 'top-0 right-0 -translate-y-1/2 translate-x-1/4 w-20 h-20', size = '1x1', tags = [], type = 'project', variant = 'default', featured = false }: Props = $props();
+	let { title, content, date, href, linkText = 'READ MORE', image, imageClass = 'top-0 right-0 -translate-y-1/2 translate-x-1/4 w-20 h-20', screenshot, size = '1x1', tags = [], type = 'project', variant = 'default', featured = false }: Props = $props();
 
 	// 1x1 = text only, 2:1 aspect ratio (twice as wide as tall)
 	// 1x2 = text + image, square aspect ratio
@@ -208,6 +209,10 @@
 						{/if}
 					</div>
 
+					{#if screenshot}
+						<img class="card-screenshot" src={screenshot} alt="Screenshot of {title}" loading="lazy" />
+					{/if}
+
 					{#if isCta}{@render footer()}{/if}
 				</div>
 
@@ -381,6 +386,18 @@
 		flex: 1;
 		overflow: hidden;
 		min-height: 0;
+	}
+
+	/* Stays whole at the bottom of the card; the text above it shrinks and gets READ MORE instead */
+	.card-screenshot {
+		flex-shrink: 0;
+		width: 100%;
+		aspect-ratio: 2 / 1;
+		object-fit: cover;
+		object-position: top;
+		margin-top: 0.75rem;
+		border: 1px solid var(--border-color);
+		border-radius: 0.375rem;
 	}
 
 	.text-section-clickable {

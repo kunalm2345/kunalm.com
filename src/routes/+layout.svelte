@@ -45,6 +45,30 @@
 			imageClass: '-bottom-4 -right-4 w-20 h-20 rotate-6'
 		},
 		{
+			title: 'returnmd',
+			content: 'An SDK that serves your website as markdown to AI agents and shows which people, agents and bots visit it.',
+			date: 'Nov 2026 — NOW',
+			size: '1x2',
+			tags: ['Engineering'],
+			type: 'project',
+			featured: true,
+			href: 'https://returnmd.dev',
+			screenshot: 'returnmd.png',
+			linkText: 'RETURNMD.DEV'
+		},
+		{
+			title: 'Collision',
+			content: "An open-source harness for AI install agents like PostHog's wizard. Any devtool can ship an npx installer that sets it up in a user's app.",
+			date: 'Nov 2026 — NOW',
+			size: '1x2',
+			tags: ['Engineering'],
+			type: 'project',
+			featured: true,
+			href: 'https://github.com/kunalm2345/collision',
+			screenshot: 'collision.png',
+			linkText: 'GITHUB'
+		},
+		{
 			title: 'Full Stack at Buttondown',
 			content: "I built a few features with Django and Vue.js. I've been generally interested in the email industry. It was a dream working with Justin.",
 			date: 'Jul – Oct 2024',

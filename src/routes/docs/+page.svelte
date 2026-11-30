@@ -268,7 +268,8 @@
 						<label class="field">
 							<span class="field-label">Docs URL</span>
 							<input
-								type="url"
+								type="text"
+								inputmode="url"
 								name="docsUrl"
 								required
 								placeholder="https://docs.yourcompany.com"

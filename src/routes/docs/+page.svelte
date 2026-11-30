@@ -119,7 +119,7 @@
 	<div class="stack-layer stack-layer-front">
 		<div class="hero-footer">
 			<div class="hero-actions">
-				<a href="/cal" target="_blank" rel="noopener noreferrer" class="btn-primary">
+				<a href="/cal" data-sveltekit-reload target="_blank" rel="noopener noreferrer" class="btn-primary">
 					Book a call
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -306,7 +306,7 @@
 			<div class="audit-divider" aria-hidden="true"><span>or</span></div>
 
 			<div class="audit-alt">
-				<a href="/cal" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+				<a href="/cal" data-sveltekit-reload target="_blank" rel="noopener noreferrer" class="btn-secondary">
 					Book a call with me
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -345,6 +345,12 @@
 </section>
 
 <style>
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html) {
+			scroll-behavior: smooth;
+		}
+	}
+
 	/* Hero: matches src/routes/+page.svelte and src/routes/stack/+page.svelte */
 	.hero-card {
 		--pad: clamp(1.25rem, 4vw, 2rem);
@@ -559,7 +565,7 @@
 		font-weight: 600 !important;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
-		color: #6b7280 !important;
+		color: var(--text-secondary) !important;
 		margin-left: auto;
 	}
 
@@ -673,7 +679,7 @@
 		font-weight: 600 !important;
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
-		color: #6b7280 !important;
+		color: var(--text-secondary) !important;
 		white-space: nowrap;
 		transition: color 0.2s ease;
 	}

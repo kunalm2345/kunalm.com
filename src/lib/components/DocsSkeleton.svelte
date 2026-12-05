@@ -29,7 +29,7 @@
 </div>
 
 <style>
-	.docs-wireframe { --bone: #e5e5de; --strong: #cfd2c8; --wash: #f9f9f6; height: 380px; overflow: hidden; border: 1px solid var(--border-color); border-radius: 9px; background: var(--bg-card); box-shadow: 0 4px 7px #00000004, 0 22px 48px #00000008; text-align: left; }
+	.docs-wireframe { --bone: #e5e5de; --strong: #cfd2c8; --wash: #f9f9f6; height: 410px; overflow: hidden; border: 1px solid var(--border-color); border-radius: 9px; background: var(--bg-card); box-shadow: 0 4px 7px #00000004, 0 22px 48px #00000008; text-align: left; }
 	i, b { display: block; border-radius: 3px; }
 	.color-bar { height: 4px; display: flex; }
 	.color-bar span { flex: 1; }
@@ -49,7 +49,7 @@
 	.tabs .selected { position: relative; background: var(--strong); }
 	.selected::after { content: ''; position: absolute; top: 18px; inset-inline: 0; height: 2px; background: #94a187; }
 	.tabs span { flex: 1; }
-	.doc-layout { display: grid; grid-template-columns: 21% minmax(0, 1fr) 16%; height: calc(100% - 87px); }
+	.doc-layout { display: grid; grid-template-columns: 22% minmax(0, 1fr) 20%; height: calc(100% - 87px); }
 	.sidebar { padding: 22px 18px; border-right: 1px solid var(--bone); }
 	.nav-group + .nav-group { margin-top: 22px; }
 	.nav-group b { width: 49%; height: 5px; background: var(--strong); margin-bottom: 11px; }
@@ -57,7 +57,7 @@
 	.nav-group i { width: 6px; height: 6px; border: 1px solid var(--strong); }
 	.nav-group span { width: 56%; height: 4px; border-radius: 2px; background: var(--bone); }
 	.nav-group .active { background: #f0f3e9; }
-	.article { padding: 23px 34px; }
+	.article { padding: 23px 54px; }
 	.eyebrow { width: 42px; height: 4px; background: var(--strong); margin-bottom: 10px; }
 	.heading { width: 51%; height: 16px; border-radius: 3px; background: var(--strong); margin-bottom: 13px; }
 	.line { height: 5px; background: var(--bone); border-radius: 2px; margin-top: 7px; }
@@ -88,7 +88,7 @@
 	:global(html.dark) :is(.callout, .nav-group .active, .top-actions b) { background: #29362c; border-color: #3a493d; }
 	:global(html.dark) :is(.callout b, .callout span) { background: #53604e; }
 	@media (max-width: 600px) {
-		.docs-wireframe { height: 260px; border-radius: 6px; }
+		.docs-wireframe { height: 290px; border-radius: 6px; }
 		.topbar { height: 35px; padding: 0 12px; }
 		.brand { width: 28%; gap: 5px; }
 		.brand i { width: 12px; height: 12px; }
@@ -105,7 +105,7 @@
 		.nav-group > div { height: 17px; gap: 4px; padding: 0 2px; }
 		.nav-group + .nav-group { margin-top: 16px; }
 		.nav-group b { width: 65%; }
-		.article { padding: 16px 15px; }
+		.article { padding: 16px 22px; }
 		.heading { height: 11px; margin-bottom: 9px; }
 		.line { height: 4px; margin-top: 5px; }
 		.eyebrow { margin-bottom: 8px; }

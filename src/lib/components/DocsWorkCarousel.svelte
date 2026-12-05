@@ -7,11 +7,19 @@
 	let playing = $state(true);
 	let hovering = $state(false);
 	let focused = $state(false);
+	let playbackFocused = $state(false);
+	let playbackHovered = $state(false);
+	let explicitResume = $state(false);
 	let inView = $state(false);
 	let reducedMotion = $state(false);
 	let carousel: HTMLElement;
 	const client = $derived(clients[active]);
+	// Explicit Play overrides a pause on that control, not on the slide content.
+	const rotating = $derived(playing && inView && !reducedMotion
+		&& (!hovering || (explicitResume && playbackHovered))
+		&& (!focused || (explicitResume && playbackFocused)));
 	function move(delta: number) { active = (active + delta + clients.length) % clients.length; }
+	function togglePlayback() { playing = !playing; explicitResume = playing; }
 	onMount(() => {
 		const media = window.matchMedia('(prefers-reduced-motion: reduce)');
 		reducedMotion = media.matches;
@@ -23,14 +31,14 @@
 		return () => { observer.disconnect(); media.removeEventListener('change', onMotionChange); };
 	});
 	$effect(() => {
-		if (!playing || hovering || focused || !inView || reducedMotion) return;
+		if (!rotating) return;
 		const timer = window.setInterval(() => { if (!document.hidden) move(1); }, 6500);
 		return () => window.clearInterval(timer);
 	});
 </script>
 
 <section class="carousel" aria-label="Documentation work examples" aria-roledescription="carousel" bind:this={carousel} onmouseenter={() => hovering = true} onmouseleave={() => hovering = false} onfocusin={() => focused = true} onfocusout={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) focused = false; }}>
-	<div class="work-card" aria-live={playing && !hovering && !focused ? 'off' : 'polite'} aria-atomic="true">
+	<div class="work-card" aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
 		<a class="work-picture" href={client.href} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${client.name} documentation (opens in a new tab)`}><img src={client.image} width="1440" height="900" alt={`${client.name} documentation website`} loading="lazy" /></a>
 		<div class="work-details" role="group" aria-roledescription="slide" aria-label={`${active + 1} of ${clients.length}: ${client.name}`}>
 			<ClientLogo {client} />
@@ -42,7 +50,15 @@
 	<div class="carousel-controls">
 		<div class="arrows"><button type="button" class="round-button" aria-label="Previous work example" onclick={() => move(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"></path></svg></button><button type="button" class="round-button" aria-label="Next work example" onclick={() => move(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6M16 12H4"></path></svg></button></div>
 		<div class="slide-dots" aria-label="Choose a work example">{#each clients as item, i}<button type="button" class:current={active === i} aria-label={`Show ${item.name} documentation`} aria-current={active === i ? 'true' : undefined} onclick={() => active = i}><span></span></button>{/each}</div>
-		{#if !reducedMotion}<button type="button" class="round-button playback" aria-label={playing ? 'Pause automatic slides' : 'Play automatic slides'} aria-pressed={!playing} onclick={() => playing = !playing}>{#if playing}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg>{:else}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"></path></svg>{/if}</button>{/if}
+		{#if !reducedMotion}
+			<button type="button" class="round-button playback"
+				aria-label={playing ? 'Pause automatic slides' : 'Play automatic slides'} aria-pressed={!playing}
+				onfocus={() => playbackFocused = true} onblur={() => { playbackFocused = false; explicitResume = false; }}
+				onmouseenter={() => playbackHovered = true} onmouseleave={() => playbackHovered = false}
+				onclick={togglePlayback}>
+				{#if playing}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg>{:else}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"></path></svg>{/if}
+			</button>
+		{/if}
 	</div>
 </section>
 

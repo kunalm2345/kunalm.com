@@ -16,6 +16,7 @@
 	const quickSteps = ['Install', 'Connect', 'First call'];
 	const quickStatus = ['From a blank terminal to a first response.', 'SDK installed. Next, connect your key.', 'Connected. Making your first call…', 'First response received. You’re ready.'];
 	function runQuickstart() {
+		if (quickRunning) return;
 		if (quickStep === 3) quickStep = 0;
 		quickRunning = true;
 		quickTimer = setInterval(() => {
@@ -63,7 +64,7 @@
 			<div class="path-nodes" aria-label="Quickstart progress">
 				{#each quickSteps as step, i}<div class:done={quickStep > i}><span class="path-circle">{#if quickStep > i}{@render icon('check')}{:else}{@render icon(['box', 'key', 'terminal'][i])}{/if}</span><span>{step}</span></div>{/each}
 			</div>
-			<button class="demo-button" type="button" onclick={runQuickstart} disabled={quickRunning}>{quickRunning ? 'Running preview…' : quickStep === 3 ? 'Run it again' : 'Run quickstart'}{@render icon(quickStep === 3 ? 'check' : 'arrow')}</button>
+			<button class="demo-button" type="button" onclick={runQuickstart} aria-disabled={quickRunning}>{quickRunning ? 'Running preview…' : quickStep === 3 ? 'Run it again' : 'Run quickstart'}{@render icon(quickStep === 3 ? 'check' : 'arrow')}</button>
 			<p class="art-caption" aria-live="polite">{quickStatus[quickStep]}</p>
 		</div>
 	</article>
@@ -82,7 +83,7 @@
 		<div class="tile-heading"><h3>API reference</h3><span class="hint">Request. Response. Understood.</span></div>
 		<div class="api-art"><div class="request-header"><span class="method">POST</span><code>/v1/projects</code><span class="demo-label">PREVIEW</span></div>
 			<div class="request-flow"><code><span>{'{'}</span><br />&nbsp; name: <b>"hello-world"</b><br /><span>{'}'}</span></code><div class="request-arrow" class:sent={apiSent}>{@render icon('arrow')}</div><div class="response" class:sent={apiSent} aria-live="polite"><span class="tiny-dot"></span><strong>{apiSent ? '200 OK' : '— — —'}</strong><code>{apiSent ? 'id: "prj_01"' : 'response'}</code></div></div>
-			<button class="text-action" type="button" aria-label="Send API preview request" onclick={() => apiSent = !apiSent}>{apiSent ? 'Reset request' : 'Send request'}{@render icon('arrow')}</button>
+			<button class="text-action" type="button" aria-label={apiSent ? 'Reset API preview request' : 'Send API preview request'} onclick={() => apiSent = !apiSent}>{apiSent ? 'Reset request' : 'Send request'}{@render icon('arrow')}</button>
 		</div>
 	</article>
 
@@ -135,7 +136,7 @@
 	.hint { font-size: 10px; color: var(--text-secondary); }
 	button { font: inherit; cursor: pointer; color: var(--text-secondary); }
 	button:hover { color: var(--text-primary); }
-	button:disabled { cursor: wait; }
+	button[aria-disabled='true'] { cursor: wait; }
 	button:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
 	svg { width: 18px; height: 18px; flex-shrink: 0; }
 	code { font-family: 'SFMono-Regular', Consolas, monospace; }
@@ -144,7 +145,7 @@
 	.rule { display: block; height: 4px; width: 100%; background: var(--bone); border-radius: 2px; }
 	.rule.short { width: 65%; }
 	.demo-button { display: inline-flex; align-items: center; justify-content: center; gap: 24px; border: 1px solid var(--border-color); border-radius: 5px; padding: 10px 14px; background: var(--bg-card); color: var(--text-primary); font-size: 10px; }
-	.demo-button:hover:not(:disabled) { border-color: var(--accent-ink); color: var(--accent-ink); }
+	.demo-button:hover:not([aria-disabled='true']) { border-color: var(--accent-ink); color: var(--accent-ink); }
 	.demo-button svg { width: 14px; height: 14px; }
 	.text-action { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 31px; font-size: 10px; color: var(--accent-ink); }
 	.text-action svg { width: 14px; height: 14px; }

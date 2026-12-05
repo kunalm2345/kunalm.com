@@ -315,6 +315,7 @@
 	:global(html.dark) .docs-page .code-sample, :global(html.dark) .docs-page .before-example { background: #28332a; }
 	:global(html.dark) .docs-page :is(.doc-breadcrumb, .code-comment, .doc-readers, .after-footnote, .hand-note, .margin-note, .code-keyword) { color: #b8c4a3; }
 	:global(html.dark) .docs-page .button.primary { color: #251e16 !important; }
+	:global(html.dark) .docs-page .button.primary:not(:disabled):hover { background: #f7ad8c; }
 	@media (max-width: 1000px) {
 		.hero { gap: 24px; grid-template-columns: 1.15fr 1fr; padding-block: 64px; }
 		.docs-page h1 { font-size: 52px; letter-spacing: -2.4px; }

@@ -1,10 +1,30 @@
-// Published work examples from the original page, using the site's existing brand assets.
+// Published work examples. YC batches verified against the linked company profiles.
 export const docsService = {
 	clientExamples: [
-		{ name: 'Context.dev', href: 'https://docs.context.dev', image: '/docs/context.webp', logo: '/clients/context.svg', logoWidth: 30, brand: 'context' },
-		{ name: 'AgentMail', href: 'https://docs.agentmail.to', image: '/docs/agentmail.webp', logo: '/clients/agentmail.svg', logoWidth: 126, brand: 'agentmail' },
-		{ name: 'Skyvern', href: 'https://www.skyvern.com/docs', image: '/docs/skyvern.webp', logo: '/clients/skyvern.png', logoWidth: 128, brand: 'skyvern' },
-		{ name: 'xpander.ai', href: 'https://docs.xpander.ai', image: '/docs/xpander.webp', logo: '/clients/xpander.png', logoWidth: 126, brand: 'xpander' },
-		{ name: 'Limrun', href: 'https://docs.limrun.com', image: '/docs/limrun.webp', logo: '/clients/limrun.png', logoWidth: 30, brand: 'limrun' }
+		{
+			name: 'Context.dev', href: 'https://docs.context.dev', image: '/docs/context.webp',
+			logo: '/docs/context-wordmark.svg', logoDark: '/docs/context-wordmark-dark.svg', logoWidth: 144, brand: 'context',
+			ycBatch: 'S26', ycUrl: 'https://www.ycombinator.com/companies/contextdev'
+		},
+		{
+			name: 'AgentMail', href: 'https://docs.agentmail.to', image: '/docs/agentmail.webp',
+			logo: '/clients/agentmail.svg', logoDark: null, logoWidth: 126, brand: 'agentmail',
+			ycBatch: 'S25', ycUrl: 'https://www.ycombinator.com/companies/agentmail'
+		},
+		{
+			name: 'Skyvern', href: 'https://www.skyvern.com/docs', image: '/docs/skyvern.webp',
+			logo: '/clients/skyvern.png', logoDark: null, logoWidth: 128, brand: 'skyvern',
+			ycBatch: 'S23', ycUrl: 'https://www.ycombinator.com/companies/skyvern'
+		},
+		{
+			name: 'xpander.ai', href: 'https://docs.xpander.ai', image: '/docs/xpander.webp',
+			logo: '/clients/xpander.png', logoDark: null, logoWidth: 126, brand: 'xpander',
+			ycBatch: null, ycUrl: null
+		},
+		{
+			name: 'Limrun', href: 'https://docs.limrun.com', image: '/docs/limrun.webp',
+			logo: '/docs/limrun-wordmark.svg', logoDark: '/docs/limrun-wordmark-dark.svg', logoWidth: 116, brand: 'limrun',
+			ycBatch: 'P26', ycUrl: 'https://www.ycombinator.com/companies/limrun'
+		}
 	]
 };

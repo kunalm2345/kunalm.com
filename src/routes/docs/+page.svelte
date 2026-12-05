@@ -1,24 +1,22 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
+	import type { ActionData } from './$types';
 	import DocsSkeleton from '$lib/components/DocsSkeleton.svelte';
+	import DocsToolkit from '$lib/components/DocsToolkit.svelte';
+	import DocsWorkCarousel from '$lib/components/DocsWorkCarousel.svelte';
+	import ClientLogo from '$lib/components/ClientLogo.svelte';
 	import { docsService } from '$lib/docs-service';
-
-	const deliverables = [
-		{ title: 'Quickstarts', kind: 'page' },
-		{ title: 'Navigation', kind: 'navigation' },
-		{ title: 'Cookbooks', kind: 'cards' },
-		{ title: 'API reference', kind: 'reference' },
-		{ title: 'Agent-readable pages', kind: 'agent' },
-		{ title: 'Skills', kind: 'skills' },
-		{ title: 'Setup prompts', kind: 'prompt' },
-		{ title: 'Installation wizards', kind: 'wizard' }
-	] as const;
+	let { form }: { form: ActionData } = $props();
+	let submitting = $state(false);
+	const error = $derived(form && 'error' in form ? form.error : null);
+	const submitted = $derived(form && 'submitted' in form ? form : null);
 </script>
 
 <svelte:head>
-	<title>Docs for humans & agents · Kunal Mishra</title>
-	<meta name="description" content="I write and revamp documentation for devtool teams. Quickstarts, cookbooks, API reference, agent-readable pages and more." />
+	<title>Docs for Developers and Their Coding Agents · Kunal Mishra</title>
+	<meta name="description" content="I write and revamp docs for devtool teams. Quickstarts, API references and agent-readable pages. By Kunal Mishra." />
 	<link rel="canonical" href="https://www.kunalm.com/docs" />
-	<meta property="og:title" content="Docs for humans. And their agents." />
+	<meta property="og:title" content="Docs for Developers and Their Coding Agents." />
 	<meta property="og:description" content="Documentation for devtool teams. By Kunal Mishra." />
 	<meta property="og:url" content="https://www.kunalm.com/docs" />
 	<meta property="og:type" content="website" />
@@ -29,139 +27,149 @@
 	<header class="docs-header"><a href="/" class="name">Kunal Mishra</a></header>
 	<main id="main-content">
 		<section class="hero" aria-labelledby="docs-title">
-			<h1 id="docs-title">Docs for humans.<br /><em>And their agents.</em></h1>
+			<h1 id="docs-title">Docs for Developers<br /><em>and Their Coding Agents.</em></h1>
 			<p class="intro">I write and revamp docs for devtool teams.</p>
-			<figure class="hero-preview">
-				<DocsSkeleton large />
-				<figcaption class="handwritten">less guessing. more building.</figcaption>
+			<figure class="hero-preview" aria-label="Documentation layout preview">
+				<DocsSkeleton />
+				<figcaption class="handwritten"><span>less guessing,</span><span>more building.</span><svg viewBox="0 0 200 18" aria-hidden="true"><path d="M5 10C47 2 102 4 183 6M16 15c57-9 112-7 177-5"></path></svg></figcaption>
 			</figure>
 		</section>
 
 		<section class="proof" aria-labelledby="clients-title">
 			<h2 id="clients-title">Docs I’ve built for</h2>
-			<ul class="client-logos">
-				{#each docsService.clientExamples as client}
-					<li><a href={client.href} target="_blank" rel="noopener noreferrer" aria-label={`${client.name} documentation (opens in a new tab)`}>
-						<img src={client.logo} alt={client.name} class="brand {client.brand}" style:width={`${client.logoWidth}px`} height="30" />
-					</a></li>
-				{/each}
-			</ul>
+			<ul class="client-logos">{#each docsService.clientExamples as client}<li><a href={client.href} target="_blank" rel="noopener noreferrer" aria-label={`${client.name} documentation (opens in a new tab)`}><ClientLogo {client} /></a></li>{/each}</ul>
 		</section>
 
 		<section class="deliverables section" aria-labelledby="deliverables-title">
 			<h2 id="deliverables-title">The whole docs toolkit.</h2>
-			<ul class="feature-grid">
-				{#each deliverables as item}
-					<li class="feature-card">
-						<DocsSkeleton kind={item.kind} />
-						<h3>{item.title}</h3>
-					</li>
-				{/each}
-			</ul>
+			<p class="section-hint">Small previews. Go on, click around.</p>
+			<DocsToolkit />
+		</section>
+
+		<section class="process section" aria-labelledby="process-title">
+			<div class="letter">
+				<span class="letter-label">A note on the process</span>
+				<h2 id="process-title">I start by using your product.</h2>
+				<div class="letter-body"><p>I go through setup, build something, and note where I get stuck.</p><p>Then, an onboarding call. I ask questions, we pick the journeys that matter, and I rewrite the docs around them.</p><p>Before I hand them over, I test the steps again.<br />For developers and their coding agents.</p></div>
+				<span class="signature">— Kunal</span>
+			</div>
 		</section>
 
 		<section id="examples" class="work section" aria-labelledby="work-title">
 			<h2 id="work-title">A few pages I’ve shipped.</h2>
-			<div class="work-grid">
-				{#each docsService.clientExamples as client}
-					<a class="work-card" href={client.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${client.name} documentation (opens in a new tab)`}>
-						<div class="work-brand"><img src={client.logo} alt={client.name} class="brand {client.brand}" style:width={`${client.logoWidth}px`} height="30" loading="lazy" /></div>
-						<div class="work-window"><img src={client.image} width="1440" height="900" loading="lazy" alt={`${client.name} documentation website`} /></div>
-					</a>
-				{/each}
-			</div>
+			<DocsWorkCarousel />
 		</section>
 
 		<section id="contact" class="contact section" aria-labelledby="contact-title">
-			<span id="review" class="anchor-alias" aria-hidden="true"></span>
-			<span id="audit" class="anchor-alias" aria-hidden="true"></span>
-			<h2 id="contact-title">Contact me.</h2>
-			<div class="contact-links">
-				<a href="/cal" class="contact-button" data-sveltekit-reload>Book a call</a>
-				<a href="mailto:kunalm@duck.com" class="email-link">Send an email</a>
-			</div>
+			<span id="review" class="anchor-alias" aria-hidden="true"></span><span id="audit" class="anchor-alias" aria-hidden="true"></span>
+			<h2 id="contact-title">Let’s get started.</h2>
+			<p class="contact-intro">Enter the link to your docs and your email address.</p>
+			<form method="POST" use:enhance={() => { submitting = true; return async ({ update }) => { try { await update({ reset: false }); } finally { submitting = false; } }; }}>
+				<div class="form-fields"><label>Your docs<input name="docsUrl" type="text" inputmode="url" autocomplete="url" placeholder="docs.yourcompany.com" required maxlength="2048" value={form?.docsUrl ?? ''} aria-describedby={error ? 'form-error' : undefined} /></label><label>Your email<input name="email" type="email" autocomplete="email" placeholder="you@yourcompany.com" required maxlength="254" value={form?.email ?? ''} aria-describedby={error ? 'form-error' : undefined} /></label></div>
+				{#if error}<p id="form-error" class="form-error" role="alert">{error}</p>{/if}
+				<button type="submit" class="contact-button" disabled={submitting}>{submitting ? 'Getting things ready…' : 'Get started'}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"></path></svg></button>
+				{#if submitted}<div class="form-result" role="status">{#if submitted.delivered}<p>Got it. I’ll be in touch.</p>{:else}<p>Your email draft is ready. Nothing has been sent yet.</p><a class="draft-link" href={submitted.mailtoUrl}>Open email draft <span aria-hidden="true">↗</span></a>{/if}</div>{:else}<p class="form-note">If direct delivery isn’t available, you’ll get an email draft.</p>{/if}
+			</form>
+			<div class="contact-links"><a href="/cal" data-sveltekit-reload>Book a call <span aria-hidden="true">↗</span></a><span class="contact-divider" aria-hidden="true">/</span><a href="mailto:kunalm@duck.com">Send an email <span aria-hidden="true">↗</span></a></div>
 		</section>
 	</main>
 </div>
 
 <style>
 	.docs-page { max-width: 1040px; margin: 0 auto; color: var(--text-primary); text-align: center; }
-	.docs-page :is(h1, h2, h3, p, ul, li, figure) { margin: 0; }
+	.docs-page :is(h1, h2, p, ul, li, figure) { margin: 0; }
 	.docs-page a { color: inherit !important; font-weight: 500 !important; text-decoration: none; }
-	.docs-page a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 6px; }
+	.docs-page :is(a, button, input):focus-visible { outline: 2px solid var(--accent-color); outline-offset: 5px; }
 	.docs-page :is(section[id], main) { scroll-margin-top: 32px; }
 	.skip-link { position: absolute; top: 12px; left: -10000px; padding: 10px 16px; background: var(--bg-card); z-index: 5; }
 	.skip-link:focus { left: 16px; }
-	.docs-header { padding: 26px 0; text-align: left; }
+	.docs-header { padding: 24px 0; text-align: left; }
 	.docs-page .name { font: 500 25px/1.2 'Fraunces', Georgia, serif; letter-spacing: -.9px; }
-	.name:hover, .email-link:hover { text-decoration: underline wavy; text-underline-offset: 5px; }
-	.hero { padding-top: 28px; }
-	h1 { font: 500 clamp(44px, 5.7vw, 76px)/1.04 'Fraunces', Georgia, serif; letter-spacing: -.055em; }
+	.name:hover, .contact-links a:hover { text-decoration: underline wavy; text-underline-offset: 5px; }
+	.hero { padding-top: 21px; }
+	h1 { font: 500 clamp(39px, 5.3vw, 69px)/1.06 'Fraunces', Georgia, serif; letter-spacing: -.055em; }
 	h1 em { font-weight: 450; }
-	.docs-page .intro { margin-top: 20px; font-size: 17px; line-height: 1.6; color: var(--text-secondary); }
-	.docs-page .hero-preview { max-width: 510px; margin: 30px auto 0; }
-	.hero-preview figcaption { margin-top: 18px; font-size: 18px; color: var(--text-secondary); }
-	.proof { margin: 40px auto 0; }
-	.proof h2 { font: 500 12px/1.5 Inter, sans-serif; color: var(--text-secondary); letter-spacing: .08em; text-transform: uppercase; }
-	.client-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; list-style: none; padding: 0; margin-top: 18px !important; }
-	.client-logos li { display: flex; justify-content: center; align-items: center; width: 116px; }
-	.client-logos a { display: flex; width: 100%; min-width: 0; min-height: 40px; align-items: center; justify-content: center; }
-	.brand { display: block; height: 30px; max-width: 100%; object-fit: contain; }
-	.client-logos .brand { filter: grayscale(1); }
-	.brand.skyvern, .client-logos .brand.skyvern { filter: grayscale(1) brightness(.2); }
-	:global(html.dark) .brand.agentmail, :global(html.dark) .brand.xpander { filter: grayscale(1) invert(1); }
-	:global(html.dark) .brand.skyvern { filter: grayscale(1); }
-	.section { margin-top: 105px; }
-	.section > h2 { margin-bottom: 32px; font: 500 clamp(28px, 3.3vw, 38px)/1.15 'Fraunces', Georgia, serif; letter-spacing: -.035em; }
-	.feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 0; list-style: none; }
-	.feature-card { min-width: 0; padding: 20px 18px 22px; border: 1px solid var(--border-color); background: var(--bg-card); border-radius: 5px; box-shadow: 0 2px 3px #00000004; }
-	.feature-card h3 { margin-top: 20px; font: 500 15px/1.5 Inter, sans-serif; letter-spacing: -.025em; }
-	.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-	.work-card { min-width: 0; display: block; padding: 0 20px 20px; border: 1px solid var(--border-color); border-radius: 7px; background: var(--bg-card); box-shadow: 0 2px 5px #00000005; transition: border-color .2s; }
-	.work-card:last-child { grid-column: 1 / -1; width: calc((100% - 24px) / 2); justify-self: center; }
-	.work-card:hover { border-color: var(--text-muted); }
-	.work-brand { height: 76px; display: flex; align-items: center; justify-content: center; }
-	.work-window { position: relative; overflow: hidden; border-radius: 4px; background: var(--bg-primary); }
-	.work-window > img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
-	.work-window::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 3px 12px #00000024, inset 0 0 0 1px #00000012; pointer-events: none; }
-	.contact { position: relative; padding: 0 0 92px; }
-	.contact-links { display: flex; align-items: center; justify-content: center; gap: 28px; }
-	.docs-page .contact-button { padding: 13px 25px; background: var(--text-primary); color: var(--bg-card) !important; font-size: 15px; border-radius: 4px; transition: opacity .2s; }
-	.contact-button:hover { opacity: .8; }
-	.email-link { font-size: 15px; }
-	.anchor-alias { position: absolute; top: 0; }
-	@media (max-width: 760px) {
-		.docs-header { padding: 24px 0; }
-		.hero { padding-top: 20px; }
-		.hero-preview { width: min(100%, 460px); }
+	.docs-page .intro { max-width: 400px; margin: 20px auto 0; color: var(--text-secondary); font: 14px/1.6 'Inter', sans-serif; }
+	.docs-page .hero-preview { position: relative; max-width: 1010px; margin: 33px auto 0; }
+	.handwritten { position: absolute; right: 6px; bottom: 32px; width: 194px; transform: rotate(-8deg); font: 22px/1.4 'Shantell Sans', cursive; color: #596947; text-align: center; }
+	.handwritten span { display: block; }
+	.handwritten svg { display: block; width: 185px; height: 18px; margin: -1px auto 0; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; fill: none; }
+	.proof { padding: 25px 0 27px; margin-top: 30px; border-block: 1px solid var(--border-color); }
+	.proof h2 { color: var(--text-secondary); font: 11px/1.5 'Inter', sans-serif; letter-spacing: .02em; }
+	.docs-page .client-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px 45px; padding: 0; margin-top: 19px; list-style: none; }
+	.client-logos a { display: flex; min-height: 35px; align-items: center; justify-content: center; }
+	.client-logos a:hover { opacity: .7; }
+	.section { margin-top: 100px; }
+	.section > h2 { font: 500 clamp(30px, 3.7vw, 43px)/1.15 'Fraunces', Georgia, serif; letter-spacing: -1.4px; margin-bottom: 31px; }
+	.deliverables > h2 { margin-bottom: 11px; }
+	.docs-page .section-hint { margin-bottom: 31px; color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+	.process { padding: 0 25px; }
+	.letter { position: relative; max-width: 690px; margin: 0 auto; padding: 43px 56px 40px; border: 1px solid #deddd3; border-radius: 2px 5px 4px 3px; background: #faf9f2; box-shadow: 3px 4px 0 #eeede5, 3px 4px 0 1px #deddd3, 0 15px 35px #00000004; transform: rotate(-.6deg); }
+	.letter::before { content: ''; position: absolute; top: -13px; left: calc(50% - 44px); width: 88px; height: 25px; transform: rotate(3deg); background: #e5ddc680; border: 1px solid #e2d9bd66; }
+	.letter-label { display: block; color: var(--text-secondary); font: 9px/1.4 'Inter', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; }
+	.letter h2 { margin-top: 17px; font: 500 26px/1.2 'Fraunces', Georgia, serif; letter-spacing: -.8px; }
+	.letter-body { margin-top: 24px; font: 16px/1.85 'Shantell Sans', cursive; color: #575d50; }
+	.docs-page .letter-body p { font: inherit; margin-top: 14px; }
+	.signature { display: block; margin-top: 22px; color: #575d50; font: 18px 'Shantell Sans', cursive; }
+	.contact { position: relative; padding-bottom: 80px; }
+	.contact > h2 { margin-bottom: 15px; }
+	.docs-page .contact-intro { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+	form { max-width: 660px; margin: 29px auto 0; }
+	.form-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left; }
+	label { display: grid; gap: 8px; font: 500 11px/1.5 'Inter', sans-serif; }
+	input { width: 100%; min-width: 0; padding: 13px 14px; border: 1px solid #d7d9cf; border-radius: 6px; background: var(--bg-card); color: var(--text-primary); font: 12px/1.5 'Inter', sans-serif; box-shadow: inset 0 1px 3px #00000004; }
+	input::placeholder { color: #7c8378; opacity: 1; }
+	.contact-button { display: inline-flex; align-items: center; justify-content: center; gap: 25px; margin-top: 19px; min-width: 165px; padding: 13px 20px; border: 1px solid transparent; border-radius: 6px; background: #b85032; color: #fff; font: 500 12px/1.5 'Inter', sans-serif; cursor: pointer; transition: background .15s; }
+	.contact-button:hover:not(:disabled) { background: #9f4028; }
+	.contact-button:disabled { cursor: wait; opacity: .7; }
+	.contact-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+	.docs-page .form-note { margin-top: 13px; color: var(--text-secondary); font-size: 10px; line-height: 1.6; }
+	.docs-page .form-error { margin-top: 13px; color: #b33326; font-size: 12px; line-height: 1.5; }
+	.form-result { margin-top: 18px; padding: 15px; border: 1px solid var(--border-color); border-radius: 6px; }
+	.form-result p { font-size: 12px; line-height: 1.6; }
+	.docs-page .draft-link { display: inline-block; margin-top: 10px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+	.contact-links { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 27px; font-size: 12px; }
+	.contact-links a > span { padding-left: 3px; font-size: 11px; }
+	.contact-divider { color: var(--text-muted); font-size: 11px; }
+	.anchor-alias { position: absolute; top: 0; scroll-margin-top: 32px; }
+	:global(html.dark) .handwritten { color: #b8cba5; }
+	:global(html.dark) .letter { background: #1b2834; border-color: #465047; box-shadow: 3px 4px 0 #17222d, 3px 4px 0 1px #465047, 0 15px 35px #0000000a; }
+	:global(html.dark) .letter::before { background: #68706466; border-color: #82907733; }
+	:global(html.dark) :is(.letter-body, .signature) { color: #c5cbbd; }
+	:global(html.dark) input { border-color: var(--border-color); }
+	:global(html.dark) input::placeholder { color: #a2acb8; }
+	:global(html.dark) .contact-button { background: #f4a17e; color: #182230; }
+	:global(html.dark) .contact-button:hover:not(:disabled) { background: #f7b598; }
+	:global(html.dark) .form-error { color: #ffb2a8; }
+	@media (max-width: 800px) {
+		.docs-page .client-logos { gap: 19px 27px; }
 		.section { margin-top: 76px; }
-		.feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-		.work-grid { gap: 16px; }
-		.work-card { padding: 0 12px 12px; }
-		.work-card:last-child { width: calc((100% - 16px) / 2); }
-		.work-brand { height: 64px; }
 	}
-	@media (max-width: 480px) {
+	@media (max-width: 600px) {
+		.docs-header { padding: 21px 0; }
 		.docs-page .name { font-size: 23px; }
-		.hero { padding-top: 14px; }
-		h1 { font-size: clamp(38px, 11vw, 48px); }
-		.docs-page .intro { max-width: 270px; margin: 16px auto 0; font-size: 15px; }
-		.docs-page .hero-preview { margin-top: 25px; }
-		.hero-preview figcaption { margin-top: 14px; font-size: 16px; }
-		.proof { margin-top: 30px; }
-		.client-logos { gap: 8px 16px; margin-top: 14px !important; }
-		.client-logos li { width: 82px; }
-		.client-logos .brand { max-height: 26px; }
+		.hero { padding-top: 16px; }
+		h1 { font-size: clamp(35px, 8vw, 46px); line-height: 1.1; letter-spacing: -2px; }
+		.docs-page .intro { margin-top: 17px; font-size: 12px; }
+		.docs-page .hero-preview { margin-top: 26px; }
+		.handwritten { right: 5px; bottom: 9px; width: 143px; font-size: 16px; }
+		.handwritten svg { width: 140px; height: 14px; }
+		.proof { margin-top: 26px; padding: 21px 0; }
+		.docs-page .client-logos { gap: 17px 23px; margin-top: 17px; }
+		.client-logos li { max-width: 125px; }
+		.client-logos li :global(.client-logo) { max-width: 120px; }
+		.section > h2 { font-size: 32px; letter-spacing: -1.2px; }
 		.section { margin-top: 65px; }
-		.section > h2 { margin-bottom: 24px; }
-		.feature-card { padding: 18px 12px; }
-		.feature-card h3 { margin-top: 16px; font-size: 13px; }
-		.work-grid { grid-template-columns: 1fr; }
-		.work-card, .work-card:last-child { width: 100%; }
-		.work-card { padding: 0 16px 16px; }
-		.work-brand { height: 70px; }
-		.contact { padding-bottom: 65px; }
-		.contact-links { gap: 22px; }
+		.process { padding: 0 5px; }
+		.letter { padding: 34px 23px 29px; }
+		.letter h2 { font-size: 25px; }
+		.letter-body { font-size: 14px; line-height: 1.85; }
+		.signature { margin-top: 19px; font-size: 16px; }
+		.form-fields { grid-template-columns: 1fr; gap: 16px; }
+		.contact-intro { max-width: 270px; margin-inline: auto !important; }
+		.contact { padding-bottom: 45px; }
+		.contact-button { width: 100%; }
+		input { font-size: 16px; padding: 11px 13px; }
 	}
-	@media (prefers-reduced-motion: reduce) { .work-card, .contact-button { transition: none; } }
+	@media (prefers-reduced-motion: reduce) { .contact-button { transition: none; } }
 </style>

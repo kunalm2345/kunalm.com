@@ -1,105 +1,118 @@
 <script lang="ts">
 	import { tagColors } from '$lib/tags';
-	let { kind = 'page', large = false }: {
-		kind?: 'page' | 'navigation' | 'cards' | 'reference' | 'agent' | 'skills' | 'prompt' | 'wizard';
-		large?: boolean;
-	} = $props();
 </script>
 
-<!-- Text-free placeholders, not a product UI or a loading state. -->
-<div class="skeleton" class:large data-kind={kind} aria-hidden="true">
-	{#if large}
-		<div class="color-bar">{#each Object.values(tagColors) as color}<span style:background={color}></span>{/each}</div>
-		<div class="browser-bar"><i></i><i></i><i></i><span></span></div>
-	{/if}
-	<div class="preview-body">
-		{#if large || kind === 'navigation'}<div class="sidebar"><b></b><i></i><i></i><i></i><i></i></div>{/if}
-		<div class="content">
-			{#if kind === 'cards'}
-				<div class="line heading"></div>
-				<div class="cards">{#each [1, 2, 3] as card}<div><i class="tile"></i><i class="line"></i><i class="line short"></i></div>{/each}</div>
-			{:else if kind === 'reference'}
-				<div class="line heading"></div>
-				<div class="reference">{#each [1, 2, 3] as row}<div><i></i><span></span><span></span></div>{/each}</div>
-			{:else if kind === 'skills'}
-				<div class="skill-list">{#each [1, 2, 3] as skill}<div><i></i><span class="line"></span><span class="dot"></span></div>{/each}</div>
-			{:else if kind === 'wizard'}
-				<div class="steps"><i></i><span></span><i></i><span></span><i></i></div>
-				<div class="line"></div><div class="field"></div><div class="field short"></div>
-			{:else if kind === 'prompt'}
-				<div class="terminal"><div class="line"></div><div class="line short"></div><div class="cursor"></div></div>
-			{:else if kind === 'agent'}
-				<div class="agent-pages">{#each [1, 2] as page}<div><i class="line heading"></i><i class="line"></i><i class="line short"></i><i class="line"></i></div>{/each}</div>
-			{:else}
-				<div class="line heading"></div><div class="line"></div><div class="line short"></div>
-				<div class="code"><i></i><i></i><i></i></div>
-			{/if}
+<!-- A text-free wireframe of the layout on mintlify.com/docs/quickstart. -->
+<div class="docs-wireframe" aria-hidden="true">
+	<div class="color-bar">{#each Object.values(tagColors) as color}<span style:background={color}></span>{/each}</div>
+	<div class="topbar">
+		<div class="brand"><i></i><b></b></div>
+		<div class="search"><i></i><span></span><b></b></div>
+		<div class="top-actions"><i></i><b></b></div>
+	</div>
+	<div class="tabs"><i class="selected"></i><i></i><i></i><span></span><i></i></div>
+	<div class="doc-layout">
+		<div class="sidebar">
+			{#each [0, 1] as group}
+				<div class="nav-group"><b></b>{#each [0, 1, 2, 3] as row}<div class:active={group === 0 && row === 1}><i></i><span></span></div>{/each}</div>
+			{/each}
 		</div>
+		<div class="article">
+			<div class="eyebrow"></div><div class="heading"></div>
+			<div class="line"></div><div class="line short"></div>
+			<div class="callout"><i></i><div><b></b><span></span></div></div>
+			<div class="code-block"><div class="code-tabs"><i></i><i></i><span></span></div><div class="code-lines">{#each [1, 2, 3, 4] as n}<div><i></i><span style:width={`${46 + (n % 3) * 14}%`}></span></div>{/each}</div></div>
+			<div class="next-pages">{#each [0, 1] as page}<div><i></i><b></b><span></span></div>{/each}</div>
+		</div>
+		<div class="toc"><b></b><i></i><i></i><i></i><i></i></div>
 	</div>
 </div>
 
 <style>
-	.skeleton { --bone: #e3e3de; --bone-strong: #d2d3ca; --wash: #f7f7f3; height: 95px; padding: 8px 6px; text-align: left; }
-	i, b { display: block; font-style: normal; }
-	.preview-body { display: flex; height: 100%; gap: 12px; }
-	.content { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
-	.line { display: block; width: 100%; height: 5px; border-radius: 2px; background: var(--bone); }
-	.heading { width: 58%; height: 8px; margin-bottom: 3px; background: var(--bone-strong); }
-	.short { width: 65%; }
-	.code { display: grid; gap: 5px; padding: 8px 10px; background: var(--wash); border: 1px solid var(--bone); border-radius: 3px; }
-	.code i { height: 4px; width: 70%; background: var(--bone-strong); border-radius: 2px; }
-	.code i:nth-child(2) { width: 45%; }
-	.code i:last-child { width: 60%; }
-	.sidebar { width: 28%; border-right: 1px solid var(--bone); padding: 7px 10px 7px 0; display: grid; align-content: start; gap: 9px; }
-	.sidebar b, .sidebar i { width: 80%; height: 5px; background: var(--bone); border-radius: 2px; }
-	.sidebar b { height: 7px; width: 90%; background: var(--bone-strong); margin-bottom: 3px; }
-	.sidebar i:nth-child(3) { width: 60%; }
-	.cards { display: flex; gap: 6px; }
-	.cards > div { display: grid; flex: 1; gap: 6px; padding: 6px; border: 1px solid var(--bone); border-radius: 3px; }
-	.tile { height: 26px; background: var(--wash); border-radius: 2px; }
-	.reference { display: grid; }
-	.reference > div { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--bone); padding: 8px 0; }
-	.reference i { width: 22%; height: 5px; border-radius: 2px; background: var(--bone-strong); }
-	.reference span { width: 28%; height: 4px; background: var(--bone); border-radius: 2px; }
-	.skill-list { display: grid; gap: 6px; }
-	.skill-list > div { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border: 1px solid var(--bone); border-radius: 3px; }
-	.skill-list i { width: 11px; height: 11px; border-radius: 2px; background: var(--bone-strong); flex-shrink: 0; }
-	.skill-list .line { width: 60%; }
-	.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--bone); margin-left: auto; }
-	.steps { display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
-	.steps i { height: 9px; width: 9px; border-radius: 50%; background: var(--bone-strong); }
-	.steps span { height: 1px; width: 25px; background: var(--bone); }
-	.field { height: 14px; border: 1px solid var(--bone); border-radius: 2px; }
-	.terminal { display: grid; gap: 9px; background: var(--wash); border: 1px solid var(--bone); padding: 15px 12px; border-radius: 3px; }
-	.cursor { width: 5px; height: 8px; background: var(--bone-strong); }
-	.agent-pages { display: flex; gap: 8px; }
-	.agent-pages > div { display: grid; gap: 8px; flex: 1; padding: 11px 9px; border: 1px solid var(--bone); border-radius: 3px; }
-	.agent-pages > div:last-child { background: var(--wash); }
-	.large { position: relative; height: 190px; padding: 0; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-card); box-shadow: 0 2px 3px #00000005, 0 14px 30px #00000007; overflow: hidden; }
-	.color-bar { display: flex; height: 4px; }
+	.docs-wireframe { --bone: #e5e5de; --strong: #cfd2c8; --wash: #f9f9f6; height: 380px; overflow: hidden; border: 1px solid var(--border-color); border-radius: 9px; background: var(--bg-card); box-shadow: 0 4px 7px #00000004, 0 22px 48px #00000008; text-align: left; }
+	i, b { display: block; border-radius: 3px; }
+	.color-bar { height: 4px; display: flex; }
 	.color-bar span { flex: 1; }
-	.browser-bar { height: 29px; border-bottom: 1px solid var(--bone); display: flex; align-items: center; gap: 4px; padding: 0 14px; }
-	.browser-bar i { width: 5px; height: 5px; border-radius: 50%; background: var(--bone-strong); }
-	.browser-bar > span { width: 36%; height: 7px; background: var(--wash); border: 1px solid var(--bone); margin: 0 auto; border-radius: 3px; }
-	.large .preview-body { height: 156px; gap: 24px; padding: 19px 30px; }
-	.large .sidebar { width: 23%; padding-right: 22px; gap: 12px; }
-	.large .content { gap: 9px; }
-	.large .heading { height: 10px; width: 53%; }
-	.large .code { padding: 11px; margin-top: 2px; }
-	:global(html.dark) .skeleton { --bone: #3b4656; --bone-strong: #526072; --wash: #263244; }
-	@media (max-width: 480px) {
-		.skeleton { height: 80px; padding: 4px 0; }
-		.preview-body { gap: 8px; }
-		.large { height: 165px; padding: 0; }
-		.large .preview-body { height: 130px; padding: 15px 20px; gap: 18px; }
-		.large .sidebar { padding-right: 14px; gap: 9px; }
-		.large .content { gap: 6px; }
-		.large .code { padding: 9px; }
-		.cards { gap: 4px; }
-		.cards > div { padding: 4px; }
-		.agent-pages { gap: 5px; }
-		.agent-pages > div { padding: 9px 6px; }
-		.skill-list > div { padding: 5px 6px; gap: 6px; }
-		.skill-list i { width: 9px; height: 9px; }
+	.topbar { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; border-bottom: 1px solid var(--bone); }
+	.brand { display: flex; align-items: center; gap: 8px; width: 20%; }
+	.brand i { width: 16px; height: 16px; background: var(--strong); border-radius: 5px 2px; }
+	.brand b { width: 67px; height: 9px; background: var(--strong); }
+	.search { display: flex; align-items: center; gap: 8px; width: 34%; height: 26px; border: 1px solid var(--bone); padding: 0 10px; border-radius: 5px; background: var(--wash); }
+	.search i { width: 8px; height: 8px; border: 1px solid var(--strong); border-radius: 50%; }
+	.search span { width: 45%; height: 5px; background: var(--bone); border-radius: 2px; }
+	.search b { width: 19px; height: 12px; background: var(--bone); margin-left: auto; }
+	.top-actions { display: flex; align-items: center; justify-content: end; gap: 14px; width: 20%; }
+	.top-actions i { width: 55px; height: 6px; background: var(--bone); }
+	.top-actions b { width: 53px; height: 24px; background: #e5ebdf; }
+	.tabs { display: flex; align-items: center; gap: 26px; padding: 0 26px; height: 35px; border-bottom: 1px solid var(--bone); }
+	.tabs i { width: 58px; height: 5px; background: var(--bone); }
+	.tabs .selected { position: relative; background: var(--strong); }
+	.selected::after { content: ''; position: absolute; top: 18px; inset-inline: 0; height: 2px; background: #94a187; }
+	.tabs span { flex: 1; }
+	.doc-layout { display: grid; grid-template-columns: 21% minmax(0, 1fr) 16%; height: calc(100% - 87px); }
+	.sidebar { padding: 22px 18px; border-right: 1px solid var(--bone); }
+	.nav-group + .nav-group { margin-top: 22px; }
+	.nav-group b { width: 49%; height: 5px; background: var(--strong); margin-bottom: 11px; }
+	.nav-group > div { display: flex; align-items: center; gap: 7px; height: 21px; padding: 0 6px; border-radius: 3px; }
+	.nav-group i { width: 6px; height: 6px; border: 1px solid var(--strong); }
+	.nav-group span { width: 56%; height: 4px; border-radius: 2px; background: var(--bone); }
+	.nav-group .active { background: #f0f3e9; }
+	.article { padding: 23px 34px; }
+	.eyebrow { width: 42px; height: 4px; background: var(--strong); margin-bottom: 10px; }
+	.heading { width: 51%; height: 16px; border-radius: 3px; background: var(--strong); margin-bottom: 13px; }
+	.line { height: 5px; background: var(--bone); border-radius: 2px; margin-top: 7px; }
+	.short { width: 72%; }
+	.callout { display: flex; align-items: center; gap: 10px; margin-top: 15px; padding: 11px; background: #f1f5ee; border: 1px solid #e5ebdf; border-radius: 4px; }
+	.callout > i { width: 9px; height: 9px; border: 1px solid #a6b298; border-radius: 50%; }
+	.callout > div { flex: 1; }
+	.callout b, .callout span { display: block; width: 74%; height: 4px; background: #d5ddce; border-radius: 2px; }
+	.callout span { width: 50%; margin-top: 5px; }
+	.code-block { margin-top: 15px; border: 1px solid var(--bone); border-radius: 5px; background: var(--wash); overflow: hidden; }
+	.code-tabs { display: flex; align-items: center; gap: 18px; height: 25px; border-bottom: 1px solid var(--bone); padding: 0 12px; }
+	.code-tabs i { width: 35px; height: 4px; background: var(--strong); }
+	.code-tabs i + i { background: var(--bone); }
+	.code-tabs span { width: 8px; height: 8px; border: 1px solid var(--strong); margin-left: auto; border-radius: 2px; }
+	.code-lines { display: grid; gap: 7px; padding: 13px; }
+	.code-lines > div { display: flex; gap: 10px; align-items: center; }
+	.code-lines i { width: 4px; height: 4px; background: var(--bone); }
+	.code-lines span { height: 4px; background: var(--strong); border-radius: 2px; }
+	.next-pages { display: flex; gap: 12px; margin-top: 15px; }
+	.next-pages > div { flex: 1; padding: 11px; border: 1px solid var(--bone); border-radius: 4px; }
+	.next-pages i { width: 10px; height: 10px; border: 1px solid var(--strong); margin-bottom: 8px; }
+	.next-pages b, .next-pages span { display: block; height: 4px; width: 60%; background: var(--bone); margin-top: 6px; border-radius: 2px; }
+	.toc { padding: 25px 16px; }
+	.toc b { width: 64%; height: 5px; background: var(--strong); margin-bottom: 14px; }
+	.toc i { width: 70%; height: 4px; background: var(--bone); margin-top: 12px; }
+	.toc i:nth-child(3) { width: 50%; margin-left: 7px; }
+	:global(html.dark) .docs-wireframe { --bone: #344151; --strong: #526072; --wash: #1a2535; }
+	:global(html.dark) :is(.callout, .nav-group .active, .top-actions b) { background: #29362c; border-color: #3a493d; }
+	:global(html.dark) :is(.callout b, .callout span) { background: #53604e; }
+	@media (max-width: 600px) {
+		.docs-wireframe { height: 260px; border-radius: 6px; }
+		.topbar { height: 35px; padding: 0 12px; }
+		.brand { width: 28%; gap: 5px; }
+		.brand i { width: 12px; height: 12px; }
+		.brand b { width: 41px; height: 7px; }
+		.search { width: 43%; height: 20px; padding: 0 6px; }
+		.top-actions { width: 16%; }
+		.top-actions i { display: none; }
+		.top-actions b { width: 35px; height: 18px; }
+		.tabs { height: 27px; gap: 15px; padding: 0 12px; }
+		.tabs i { width: 34px; height: 4px; }
+		.selected::after { top: 14px; }
+		.doc-layout { grid-template-columns: 24% minmax(0, 1fr); height: calc(100% - 66px); }
+		.sidebar { padding: 15px 8px; }
+		.nav-group > div { height: 17px; gap: 4px; padding: 0 2px; }
+		.nav-group + .nav-group { margin-top: 16px; }
+		.nav-group b { width: 65%; }
+		.article { padding: 16px 15px; }
+		.heading { height: 11px; margin-bottom: 9px; }
+		.line { height: 4px; margin-top: 5px; }
+		.eyebrow { margin-bottom: 8px; }
+		.callout { margin-top: 11px; padding: 7px; }
+		.code-block { margin-top: 10px; }
+		.code-tabs { height: 20px; }
+		.code-lines { gap: 6px; padding: 10px; }
+		.toc, .next-pages { display: none; }
 	}
 </style>

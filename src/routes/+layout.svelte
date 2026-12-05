@@ -358,6 +358,7 @@
 			<div class="footer-content">
 				<span class="footer-text">© 2026 KUNAL MISHRA</span>
 				<div class="flex items-center gap-4">
+					<a href="/docs" class="footer-link squiggle-link">DOCS SERVICES</a>
 					<a href="https://github.com/kunalm2345/kunalm.com" target="_blank" rel="noopener noreferrer" class="footer-link squiggle-link">
 						VIEW SOURCE CODE
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-5">
@@ -418,6 +419,8 @@
 
 	.footer-content {
 		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
 		justify-content: space-between;
 		align-items: center;
 	}
@@ -441,5 +444,10 @@
 
 	.footer-link:hover {
 		color: #e76f51;
+	}
+
+	@media (max-width: 640px) {
+		.footer-content > div { flex-wrap: wrap; }
+		.footer-link, .footer-text { font-size: .75rem; }
 	}
 </style>

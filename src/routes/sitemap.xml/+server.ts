@@ -1,4 +1,4 @@
-const PAGES = ['/', '/stack'];
+const PAGES = ['/', '/stack', '/docs'];
 
 export const prerender = true;
 
